@@ -114,7 +114,6 @@
       $('#kp-ad').textContent = `${k.ad}`;
       $('#kp-rol').textContent = `${k.yas} yaşında · ${k.rol}`;
       $('#kp-kisa').textContent = k.kisa;
-      $('#kp-ses').textContent = `Ses: ${k.ses}`;
       const d = $('#kar-pencere'); if (!d.open) d.showModal();
       history.replaceState(null, '', `#karakter/${k.id}`);
     }
