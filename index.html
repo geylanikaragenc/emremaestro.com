@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Emre Maestro Studio · Hayal gücünün animasyona dönüştüğü yer</title>
+<meta name="description" content="Emre Maestro Studio: yapay zekâ ile üretilen kısa animasyon hikâyeleri ve mini diziler. ANAHTAR dizisinin bölümlerini izle, karakterleri tanı, sıradaki hikâyeyi birlikte yazalım.">
+<meta name="theme-color" content="#0b0906">
+<link rel="canonical" href="https://emremaestro.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emre Maestro Studio">
+<meta property="og:title" content="Emre Maestro Studio">
+<meta property="og:description" content="Hayal gücünün animasyona dönüştüğü yer. ANAHTAR mini dizisini izle.">
+<meta property="og:url" content="https://emremaestro.com/">
+<meta property="og:image" content="https://emremaestro.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://emremaestro.com/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="css/site.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Emre Maestro Studio","url":"https://emremaestro.com/","logo":"https://emremaestro.com/img/logo.webp","sameAs":["https://www.instagram.com/emremaestro.studio/"]}</script>
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe geç</a>
+<header class="ust" id="ust">
+  <a class="marka" href="#ana" aria-label="Emre Maestro Studio ana sayfa"><img src="img/logo.webp" alt="" width="40" height="40"><span>Emre Maestro <b>Studio</b></span></a>
+  <button class="menu-ac" id="menu-ac" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Ana menü">
+    <a href="#izle">İzle</a>
+    <a href="#karakterler">Karakterler</a>
+    <a href="#paylasimlar">Paylaşımlar</a>
+    <a href="#sen-yaz">Sen yaz</a>
+    <a href="#hakkinda">Hakkında</a>
+    <a class="ig" href="https://www.instagram.com/emremaestro.studio/" target="_blank" rel="noopener">Instagram ↗</a>
+  </nav>
+</header>
+
+<main id="ana">
+  <section class="sahne" aria-labelledby="sahne-baslik">
+    <div class="isik" aria-hidden="true"></div>
+    <div class="toz" id="toz" aria-hidden="true"></div>
+    <img class="sahne-logo" src="img/logo.webp" alt="Emre Maestro Studio logosu" width="320" height="320">
+    <h1 id="sahne-baslik">Hayal gücünün <em>animasyona</em> dönüştüğü yer</h1>
+    <p class="giris">Kısa animasyon hikâyeleri, yapay zekâyla yapılan sahneler ve mini diziler. Yorumlara yazdığın bir cümle bile bir sonraki hikâyemiz olabilir.</p>
+    <div class="eylem">
+      <a class="btn altin" href="#izle" data-bolum="1">▶ ANAHTAR'ı izle</a>
+      <button class="btn" type="button" id="tanitim-ac">Tanıtım videosu</button>
+    </div>
+  </section>
+
+  <section id="izle" class="bolum-alani" aria-labelledby="izle-baslik">
+    <div class="ic">
+      <p class="ust-yazi">Mini dizi · <span id="dizi-durum"></span></p>
+      <h2 id="izle-baslik" class="dizi-ad">ANAHTAR</h2>
+      <p class="dizi-ozet" id="dizi-ozet"></p>
+      <div class="oynatici-alan">
+        <div class="oynatici" id="oynatici">
+          <div class="kapak" id="kapak">
+            <img src="img/karakter/kaan-boy.webp" alt="">
+            <button type="button" class="oynat-dugme" id="oynat-dugme" aria-label="Bölümü oynat"><span>▶</span></button>
+            <p class="kapak-yazi" id="kapak-yazi">Bölüm 1</p>
+          </div>
+        </div>
+        <div class="bolum-bilgi">
+          <p class="simdi">Şimdi: <b id="simdi-baslik">Bölüm 1</b></p>
+          <p id="simdi-ozet" class="mut"></p>
+          <div class="kucuk-eylem">
+            <button type="button" class="btn kucuk" id="onceki" aria-label="Önceki bölüm">← Önceki</button>
+            <button type="button" class="btn kucuk" id="sonraki" aria-label="Sonraki bölüm">Sonraki →</button>
+            <button type="button" class="btn kucuk" id="paylas-bolum">Paylaş</button>
+          </div>
+          <ol class="bolum-listesi" id="bolum-listesi" aria-label="Bölümler"></ol>
+        </div>
+      </div>
+      <blockquote class="kaynak" id="dizi-kaynak"></blockquote>
+    </div>
+  </section>
+
+  <section id="karakterler" class="koyu" aria-labelledby="kar-baslik">
+    <div class="ic">
+      <p class="ust-yazi">Oyuncu kadrosu</p>
+      <h2 id="kar-baslik">Karakterler</h2>
+      <p class="mut">Her karakterin görünüşü ve sesi bütün dizi boyunca aynı kalır. Bir karta dokun, karakter sayfasını yüksek çözünürlükte aç.</p>
+      <ul class="kar-izgara" id="kar-izgara"></ul>
+    </div>
+  </section>
+
+  <section id="paylasimlar" aria-labelledby="pay-baslik">
+    <div class="ic">
+      <p class="ust-yazi">Stüdyodan</p>
+      <h2 id="pay-baslik">Paylaşımlar</h2>
+      <div class="pay-akis" id="pay-akis"></div>
+    </div>
+  </section>
+
+  <section id="sen-yaz" class="koyu" aria-labelledby="yaz-baslik">
+    <div class="ic dar">
+      <p class="ust-yazi">Sıradaki hikâye</p>
+      <h2 id="yaz-baslik">Sıradaki hikâyeyi sen yaz</h2>
+      <p>ANAHTAR, tanıtım videomuza gelen tek bir yorumdan doğdu. Aklında bir fikir varsa aşağıya yaz; metnini kopyalayıp Instagram'da yorum ya da mesaj olarak gönderebilirsin. En ilginç fikirler bir sonraki dizimiz olabilir.</p>
+      <label for="fikir" class="etiket">Fikrin</label>
+      <textarea id="fikir" rows="4" maxlength="400" placeholder="Örnek: Her gece aynı rüyayı gören bir kız, bir sabah rüyadaki sokağı gerçekte bulsa..."></textarea>
+      <div class="eylem sol">
+        <button type="button" class="btn altin" id="fikir-gonder">Kopyala ve Instagram'ı aç</button>
+        <span class="mut kucuk-yazi" id="fikir-durum" aria-live="polite"></span>
+      </div>
+      <p class="mut kucuk-yazi">Yazdığın metin bu sitede saklanmaz ve hiçbir yere gönderilmez; yalnızca panona kopyalanır.</p>
+    </div>
+  </section>
+
+  <section id="hakkinda" aria-labelledby="hak-baslik">
+    <div class="ic dar">
+      <p class="ust-yazi">Stüdyo</p>
+      <h2 id="hak-baslik">Hakkında</h2>
+      <p>Emre Maestro Studio, Emre'nin hayal gücünü herkes için görünür kılmak amacıyla kurduğu bir animasyon stüdyosu. Hikâyeler, karakterler ve kurgu bizden; sahneler, sesler ve animasyon yapay zekâ araçlarıyla üretiliyor.</p>
+      <p>Dizilerde geçen yerler gerçek (Balat gibi), olaylar ve kişiler kurgudur.</p>
+      <a class="btn altin" href="https://www.instagram.com/emremaestro.studio/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <span>© 2026 Emre Maestro Studio. Tüm hakları saklıdır.</span>
+  <button type="button" class="alt-link" id="gizlilik-ac" aria-haspopup="dialog">Gizlilik</button>
+  <a href="https://www.instagram.com/emremaestro.studio/" target="_blank" rel="noopener">Instagram</a>
+</footer>
+
+<dialog class="pencere" id="kar-pencere" aria-labelledby="kp-ad">
+  <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+  <img id="kp-img" src="" alt="" width="1376" height="768">
+  <div class="kp-metin">
+    <h3 id="kp-ad"></h3>
+    <p class="mut" id="kp-rol"></p>
+    <p id="kp-kisa"></p>
+    <p class="mut kucuk-yazi" id="kp-ses"></p>
+    <div class="eylem sol">
+      <button type="button" class="btn kucuk" id="kp-onceki">← Önceki</button>
+      <button type="button" class="btn kucuk" id="kp-sonraki">Sonraki →</button>
+      <button type="button" class="btn kucuk" id="kp-paylas">Paylaş</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="pencere video-pencere" id="tanitim-pencere" aria-label="Tanıtım videosu">
+  <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+  <div class="dikey" id="tanitim-yer"></div>
+</dialog>
+
+<dialog class="pencere" id="gizlilik-pencere" aria-labelledby="gz-baslik">
+  <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+  <div class="kp-metin">
+    <h3 id="gz-baslik">Gizlilik ve KVKK</h3>
+    <p>Bu site kişisel veri toplamaz: üyelik, form kaydı, çerez veya ziyaretçi takibi yoktur. "Sıradaki hikâyeyi sen yaz" bölümüne yazdığın metin yalnızca cihazında kalır ve panona kopyalanır.</p>
+    <p>Bölüm videoları Google Drive oynatıcısıyla gösterilir. Bir videoyu oynattığında Google, kendi gizlilik politikası kapsamında bağlantı bilgilerini işleyebilir. Videoyu başlatmadan Google'a hiçbir istek gönderilmez.</p>
+    <p>Instagram bağlantıları seni Instagram'a götürür; orada Instagram'ın kuralları geçerlidir.</p>
+    <p class="mut kucuk-yazi">Son güncelleme: 16 Aralık 2026</p>
+  </div>
+</dialog>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>

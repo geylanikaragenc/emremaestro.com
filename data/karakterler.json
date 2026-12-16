@@ -1,0 +1,83 @@
+[
+ {
+  "id": "kaan",
+  "ad": "Kaan",
+  "yas": 16,
+  "renk": "#7a8a4e",
+  "rol": "Ana karakter",
+  "kisa": "Sessiz, hep başı önde, kulaklıkla dolaşır. Eli yatkın; annesinin dikiş makinesini o tamir eder.",
+  "ses": "Aras"
+ },
+ {
+  "id": "defne",
+  "ad": "Defne",
+  "yas": 16,
+  "renk": "#1f5f6b",
+  "rol": "İkinci anahtarın sahibi",
+  "kisa": "Cesur ve zeki. Önce rakip, sonra ortak. Boynunda kırmızı ipte küçük pirinç bir anahtar.",
+  "ses": "Ezgi"
+ },
+ {
+  "id": "nermin",
+  "ad": "Nermin",
+  "yas": 42,
+  "renk": "#b0706f",
+  "rol": "Kaan'ın annesi, terzi",
+  "kisa": "Sıcak ve yorgun bakışlı. Dükkânın kira sözleşmesi bitiyor, bina satılmak üzere.",
+  "ses": "Eda"
+ },
+ {
+  "id": "turan",
+  "ad": "Turan Bey",
+  "yas": 55,
+  "renk": "#4a4a4f",
+  "rol": "Sokağı satın alan iş insanı",
+  "kisa": "Kibar görünen ama mesafeli. Eldivenlerini hiç çıkarmaz. Geçmişi saat kulesine bağlı.",
+  "ses": "Serdar"
+ },
+ {
+  "id": "hilmi",
+  "ad": "Hilmi Usta",
+  "yas": 70,
+  "renk": "#8a5a2b",
+  "rol": "Saatçi",
+  "kisa": "Yıllar önce ölmüş saatçi. Sesi yalnızca bıraktığı eski kasetlerden duyulur.",
+  "ses": "Seyfullah"
+ },
+ {
+  "id": "bora",
+  "ad": "Bora",
+  "yas": 16,
+  "renk": "#c0392b",
+  "rol": "Çocukluk arkadaşı",
+  "kisa": "Konuşkan, komik, telefondan anlar. Film makarasındaki haritayı o çözer.",
+  "ses": "Enes"
+ },
+ {
+  "id": "efe",
+  "ad": "Efe",
+  "yas": 16,
+  "renk": "#2c4fb3",
+  "rol": "Kaan'ın arkadaşı",
+  "kisa": "Sportif ve cesur. Kovalamaca ve kuleye tırmanma gibi işlerde hep önde.",
+  "ses": "Özenç"
+ },
+ {
+  "id": "zeynep",
+  "ad": "Zeynep",
+  "yas": 16,
+  "renk": "#9b84c9",
+  "rol": "Kaan'ın arkadaşı",
+  "kisa": "Sakin, çizer ve gözlemci. Hilmi Usta'nın çizimlerini ve kule mekanizmasını o çözer.",
+  "ses": "Su"
+ },
+ {
+  "id": "selim",
+  "ad": "Selim",
+  "yas": 32,
+  "renk": "#26324d",
+  "rol": "Turan'ın yardımcısı",
+  "kisa": "Gergin ve sessiz. Turan Bey'in işlerini o yürütür.",
+  "ses": "Macit"
+ }
+]
