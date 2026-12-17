@@ -94,8 +94,9 @@
       const last=find(state.history[0]);
       $('#resume').hidden=!last;
       if(last){
-        $('#resume').textContent='Devam et · '+titles(last);
-        $('#resume').onclick=()=>{sec(last.no,true);$('#izle').scrollIntoView()};
+        $('#resume').textContent=last.video && state['time'+last.no]>0
+          ? 'Devam et · '+titles(last) : 'Son açtığın bölüm · '+titles(last);
+        $('#resume').onclick=()=>sec(last.no,true);
       }
       for(const name of ['history','fav']){
         const entries=state[name].map(find).filter(Boolean);
@@ -135,6 +136,10 @@
       library();
       if(!oynat)return;
       history.replaceState(null,'','#bolum/'+b.no);
+      const rect=o.getBoundingClientRect();
+      if(rect.top<64 || rect.bottom>innerHeight){
+        o.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
       if(b.video){
         const v=el('video',{controls:'',playsinline:'',preload:'metadata',poster:cover(b),src:b.video});
         for(const [lang,src] of Object.entries(b.altyazi||{})){
@@ -160,7 +165,19 @@
     $('#onceki').onclick=()=>sec(yayinda[yayinda.indexOf(find(simdiki))-1]?.no||simdiki,true);
     $('#sonraki').onclick=()=>sec(yayinda[yayinda.indexOf(find(simdiki))+1]?.no||simdiki,true);
     $('#paylas-bolum').onclick=()=>paylas('ANAHTAR · '+titles(find(simdiki)),details(find(simdiki)));
-    document.querySelectorAll('[data-bolum]').forEach(a=>a.addEventListener('click',()=>sec(+a.dataset.bolum,false)));
+    function episodeLink(a,no,play){
+      a.href='#bolum/'+no;
+      a.addEventListener('click',e=>{
+        if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button!==0)return;
+        e.preventDefault();
+        sec(no,play);
+        if(!play){
+          history.replaceState(null,'',a.hash);
+          $('#oynatici').scrollIntoView({block:'start'});
+        }
+      });
+    }
+    document.querySelectorAll('[data-bolum]').forEach(a=>episodeLink(a,+a.dataset.bolum,false));
     sec(1,false);
     const future=bolumler.find(b=>b.yakinda);
     if(future?.tarih && Number.isFinite(Date.parse(future.tarih))){
@@ -171,10 +188,24 @@
       tick();setInterval(tick,60000);
     }
     if(window.IntersectionObserver)new IntersectionObserver(([e])=>$('#toz').classList.toggle('paused',!e.isIntersecting)).observe($('.sahne'));
+    const idea=$('#fikir'), feedback=$('#fikir-durum');
+    let addedChoice='';
+    idea.addEventListener('input',()=>{
+      feedback.textContent='';
+      if(!idea.value.startsWith(addedChoice))addedChoice='';
+    });
     $('#vote').onclick=()=>{
-      const x=$('#choice').value;
-      $('#fikir').value=('ANAHTAR için seçimim: '+x+'. '+$('#fikir').value).slice(0,400);
-      $('#fikir').focus();
+      const prefix='ANAHTAR için seçimim: '+$('#choice').value+'. ';
+      const old=addedChoice && idea.value.startsWith(addedChoice)?addedChoice.length:0;
+      const excess=idea.value.length-old+prefix.length-idea.maxLength;
+      if(excess>0){
+        feedback.textContent='Seçim eklenmedi. '+idea.maxLength+' karakter sınırı için metni '+excess+' karakter kısaltmalısın.';
+      }else{
+        idea.setRangeText(prefix,0,old,'end');
+        addedChoice=prefix;
+        feedback.textContent=old?'Seçimin güncellendi.':'Seçimin eklendi.';
+      }
+      idea.focus();
     };
     $('#scene').onchange=e=>{
       $('#outcome').textContent=e.target.value==='1'?'Kaan kaseti geri sarar. Sessiz sandığı aralıkta bir vapur düdüğü duyulur.':'Defne haritayı ışığa tutar. İki sokağın arasında üçüncü bir yol belirir.';
@@ -228,7 +259,7 @@
     const akis = $('#pay-akis');
     paylasimlar.sort((a, b) => b.tarih.localeCompare(a.tarih)).forEach(p => {
       const eylem = el('div', { class: 'eylem' });
-      if (p.bolum) { const a = el('a', { class: 'btn kucuk', href: '#izle', text: `▶ Bölüm ${p.bolum}'i izle` }); a.addEventListener('click', () => sec(p.bolum, true)); eylem.append(a); }
+      if (p.bolum) { const a = el('a', { class: 'btn kucuk', text: `▶ Bölüm ${p.bolum}'i izle` }); episodeLink(a,p.bolum,true); eylem.append(a); }
       const pb = el('button', { type: 'button', class: 'btn kucuk', text: 'Paylaş' }); pb.addEventListener('click', () => paylas(p.baslik, '#paylasimlar')); eylem.append(pb);
       akis.append(el('article', { class: 'pay' }, el('time', { datetime: p.tarih, text: tarihYaz(p.tarih) }),
         el('div', {}, el('span', { class: 'etiket-rozet', text: p.etiket }), el('h3', { text: p.baslik }), el('p', { text: p.metin }), eylem)));
@@ -244,7 +275,7 @@
 
     // Adres çubuğundan doğrudan açılış
     const h = location.hash.slice(1);
-    if (h.startsWith('bolum/')) { sec(+h.split('/')[1], false); $('#izle').scrollIntoView(); }
+    if (h.startsWith('bolum/')) { sec(+h.split('/')[1], false); $('#oynatici').scrollIntoView({block:'start'}); }
     else if (h.startsWith('karakter/')) { const i = karakterler.findIndex(k => k.id === h.split('/')[1]); if (i >= 0) karakterAc(i); }
   }
 })();
