@@ -23,8 +23,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Emre Maestro Studio","url":"https://emremaestro.com/","logo":"https://emremaestro.com/img/logo.webp","sameAs":["https://www.instagram.com/emremaestro.studio/"]}</script>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="ANAHTAR">
 </head>
 <body>
 <a class="atla" href="#ana">İçeriğe geç</a>
@@ -50,7 +51,7 @@
     <p class="giris">Kısa animasyon hikâyeleri, yapay zekâyla yapılan sahneler ve mini diziler. Yorumlara yazdığın bir cümle bile bir sonraki hikâyemiz olabilir.</p>
     <div class="eylem">
       <a class="btn altin" href="#izle" data-bolum="1">▶ ANAHTAR'ı izle</a>
-      <button class="btn" type="button" id="tanitim-ac">Tanıtım videosu</button>
+      <button class="btn" type="button" id="tanitim-ac">Tanıtım videosu</button><button hidden class="btn" id="resume">Devam et</button>
     </div>
   </section>
 
@@ -62,12 +63,16 @@
       <div class="oynatici-alan">
         <div class="oynatici" id="oynatici">
           <div class="kapak" id="kapak">
-            <img src="img/karakter/kaan-boy.webp" alt="">
+            <img loading="lazy" src="img/karakter/kaan-boy.webp" alt="">
             <button type="button" class="oynat-dugme" id="oynat-dugme" aria-label="Bölümü oynat"><span>▶</span></button>
             <p class="kapak-yazi" id="kapak-yazi">Bölüm 1</p>
           </div>
         </div>
         <div class="bolum-bilgi">
+          <div class="kucuk-eylem"><a class="btn kucuk altin" id="outside" target="_blank" rel="noopener noreferrer">Drive’da izle ↗</a>
+          <a class="btn kucuk" id="detail">Bölüm sayfası</a><button class="btn kucuk" id="fav" aria-pressed="false">☆ Favorilere ekle</button></div>
+          <p class="mut kucuk-yazi" id="player-info" role="status"></p>
+          <label hidden id="autolabel"><input id="auto" type="checkbox"> Sonraki bölümü otomatik oynat</label>
           <p class="simdi">Şimdi: <b id="simdi-baslik">Bölüm 1</b></p>
           <p id="simdi-ozet" class="mut"></p>
           <div class="kucuk-eylem">
@@ -78,6 +83,13 @@
           <ol class="bolum-listesi" id="bolum-listesi" aria-label="Bölümler"></ol>
         </div>
       </div>
+      <p id="countdown" class="ust-yazi"></p>
+      <details class="em-panel"><summary>Listem ve son açtığım bölümler</summary>
+        <h3>Favoriler</h3><div class="kucuk-eylem" id="my-fav"></div>
+        <h3>Son açılanlar</h3><div class="kucuk-eylem" id="my-history"></div>
+        <p class="mut">Sadece bu tarayıcıda tutulur. Drive oynatıcısı için bölüm numarası hatırlanır.</p>
+        <button id="forget" class="btn kucuk">Listemi ve geçmişimi temizle</button>
+      </details>
       <blockquote class="kaynak" id="dizi-kaynak"></blockquote>
     </div>
   </section>
@@ -91,10 +103,29 @@
     </div>
   </section>
 
+  <section id="evren"><div class="ic">
+   <p class="ust-yazi">ANAHTAR · Hikâye rotası</p><h2>Balat’ta ipuçlarını takip et</h2>
+   <p class="mut">Bölüm ayrıntıları içerir. Durakları seçerek hikâyeyi keşfet.</p>
+   <div class="em-route"><a href="/anahtar/1/"><small>01</small>Yokuş<span>Pirinç anahtar</span></a><a href="/anahtar/2/"><small>02</small>İskele<span>714 numaralı dolap</span></a><a href="/anahtar/4/"><small>04</small>Sinema<span>Film makarası</span></a><a href="/anahtar/5/"><small>05</small>Terzi<span>Turan Bey</span></a><a href="/anahtar/8/"><small>08</small>Kule<span>Saat 7.14</span></a></div>
+   <details class="em-panel"><summary>Başka bir yol seç</summary>
+   <p class="mut">Diziden bağımsız kısa bir hikâye denemesi.</p>
+   <label>Sonraki adım <select id="scene"><option value="1">Kaseti dinle</option><option value="2">Haritayı incele</option></select></label><p id="outcome" aria-live="polite"></p>
+   <label>Hangi hikâyeyi izlemek istersin? <select id="choice"><option>Hilmi Usta’nın geçmişi</option><option>Defne’nin anahtarı</option><option>Bora’nın haritası</option></select></label>
+   <button class="btn kucuk" id="vote">Seçimimi fikir metnine ekle</button>
+   </details>
+   <details class="em-panel"><summary>Kaan ve Defne’ye sor</summary>
+   <p class="mut">Anahtar, arkadaşlık veya saat hakkında bir soru sor. Cihazında seçilen kısa, kurgusal yanıtlar gösterilir.</p>
+   <label>Karakter <select id="who"><option value="kaan">Kaan</option><option value="defne">Defne</option></select></label>
+   <label>Sorun <input id="question" maxlength="150" placeholder="Saat neden önemli?"></label>
+   <button class="btn kucuk" id="talk">Sor</button><p id="line" aria-live="polite"></p>
+   </details>
+   <details class="em-panel"><summary>Yapım günlüğü ve karakter çizimleri</summary><p>Bir izleyicinin önerisiyle başlayan hikâyede ilk değişiklik küçüktü. Kaan’ın kulaklığının şarjı bitti. Balat’ta her gün geçtiği yokuşta bir anahtar gördü. Böylece 10 bölümlük ANAHTAR’ın ilk sahnesi doğdu.</p><p>Karakterlerin farklı açılardan çizimlerini ve yüz ifadelerini biyografi sayfalarında bulabilirsin.</p>
+   <a class="btn" href="/karakter/kaan/">Kaan’ın çizimleri</a> <a class="btn" href="/karakter/defne/">Defne’nin çizimleri</a></details>
+  </div></section>
   <section id="paylasimlar" aria-labelledby="pay-baslik">
     <div class="ic">
       <p class="ust-yazi">Stüdyodan</p>
-      <h2 id="pay-baslik">Paylaşımlar</h2>
+      <h2 id="pay-baslik">Paylaşımlar</h2><a class="btn kucuk" href="/feed.xml">Yeni bölümleri RSS ile takip et</a>
       <div class="pay-akis" id="pay-akis"></div>
     </div>
   </section>
@@ -119,7 +150,8 @@
       <p class="ust-yazi">Stüdyo</p>
       <h2 id="hak-baslik">Hakkında</h2>
       <p>Emre Maestro Studio, Emre'nin hayal gücünü herkes için görünür kılmak amacıyla kurduğu bir animasyon stüdyosu. Hikâyeler, karakterler ve kurgu bizden; sahneler, sesler ve animasyon yapay zekâ araçlarıyla üretiliyor.</p>
-      <p>Dizilerde geçen yerler gerçek (Balat gibi), olaylar ve kişiler kurgudur.</p>
+      <p><a class="btn kucuk" href="https://geylanikaragenc.com/">Geylani Karagenç ↗</a></p>
+    <p>Dizilerde geçen yerler gerçek (Balat gibi), olaylar ve kişiler kurgudur.</p>
       <a class="btn altin" href="https://www.instagram.com/emremaestro.studio/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
     </div>
   </section>
@@ -141,28 +173,28 @@
     <div class="eylem sol">
       <button type="button" class="btn kucuk" id="kp-onceki">← Önceki</button>
       <button type="button" class="btn kucuk" id="kp-sonraki">Sonraki →</button>
-      <button type="button" class="btn kucuk" id="kp-paylas">Paylaş</button>
+      <a id="bio" class="btn kucuk">Biyografi ve ilişkiler</a><button type="button" class="btn kucuk" id="kp-paylas">Paylaş</button>
     </div>
   </div>
 </dialog>
 
 <dialog class="pencere video-pencere" id="tanitim-pencere" aria-label="Tanıtım videosu">
   <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
-  <div class="dikey" id="tanitim-yer"></div>
+  <a id="trailer-link" class="btn kucuk" target="_blank" rel="noopener noreferrer">Tanıtımı Drive’da izle ↗</a><div class="dikey" id="tanitim-yer"></div>
 </dialog>
 
 <dialog class="pencere" id="gizlilik-pencere" aria-labelledby="gz-baslik">
   <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
   <div class="kp-metin">
     <h3 id="gz-baslik">Gizlilik ve KVKK</h3>
-    <p>Bu site kişisel veri toplamaz: üyelik, form kaydı, çerez veya ziyaretçi takibi yoktur. "Sıradaki hikâyeyi sen yaz" bölümüne yazdığın metin yalnızca cihazında kalır ve panona kopyalanır.</p>
+    <p>Favorilerin, son açtığın bölümler ve oynatma tercihlerin bu tarayıcıda saklanır. Listem bölümünden bunları silebilirsin. "Sıradaki hikâyeyi sen yaz" bölümüne yazdığın metin yalnızca cihazında kalır ve panona kopyalanır.</p>
     <p>Bölüm videoları Google Drive oynatıcısıyla gösterilir. Bir videoyu oynattığında Google, kendi gizlilik politikası kapsamında bağlantı bilgilerini işleyebilir. Videoyu başlatmadan Google'a hiçbir istek gönderilmez.</p>
     <p>Instagram bağlantıları seni Instagram'a götürür; orada Instagram'ın kuralları geçerlidir.</p>
-    <p class="mut kucuk-yazi">Son güncelleme: 16 Aralık 2026</p>
+    <p class="mut kucuk-yazi">Son güncelleme: 18 Aralık 2026</p>
   </div>
 </dialog>
 
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
-<script src="js/site.js?v=1x"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

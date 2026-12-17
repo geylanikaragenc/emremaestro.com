@@ -27,6 +27,7 @@
   }
 
   // Menü
+  document.addEventListener('keydown', e=>{if(e.key==='Escape'&&menu.classList.contains('acik')){menuAc.click();menuAc.focus()}});
   const menuAc = $('#menu-ac'), menu = $('#menu');
   menuAc.addEventListener('click', () => { const a = menu.classList.toggle('acik'); menuAc.setAttribute('aria-expanded', a); });
   menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('acik'); menuAc.setAttribute('aria-expanded', 'false'); } });
@@ -44,7 +45,7 @@
   });
   $('#gizlilik-ac').addEventListener('click', () => $('#gizlilik-pencere').showModal());
 
-  Promise.all([fetch('data/site.json').then(r => r.json()), fetch('data/karakterler.json').then(r => r.json()), fetch('data/paylasimlar.json').then(r => r.json())])
+  Promise.all([fetch('data/site.json?v=2').then(r => r.json()), fetch('data/karakterler.json').then(r => r.json()), fetch('data/paylasimlar.json').then(r => r.json())])
     .then(([site, kar, pay]) => { kur(site, kar, pay); })
     .catch(() => bildir('İçerik yüklenemedi, sayfayı yenile.'));
 
@@ -52,6 +53,7 @@
     // Tanıtım
     $('#tanitim-ac').addEventListener('click', () => {
       const d = $('#tanitim-pencere');
+      $('#trailer-link').href=outside(site.tanitim);
       $('#tanitim-yer').replaceChildren(el('iframe', { src: drivePlayer(site.tanitim.drive), title: site.tanitim.baslik, allow: 'autoplay; fullscreen', allowfullscreen: '' }));
       d.showModal();
     });
@@ -73,29 +75,128 @@
       if (!b.yakinda) btn.addEventListener('click', () => sec(b.no, true));
       liste.append(el('li', {}, btn));
     });
-    function sec(no, oynat) {
-      const b = yayinda.find(x => x.no === no) || yayinda[0];
-      simdiki = b.no;
-      liste.querySelectorAll('button').forEach(x => x.setAttribute('aria-current', String(+x.dataset.no === b.no)));
-      $('#simdi-baslik').textContent = ad(b);
-      $('#simdi-ozet').textContent = b.ozet;
-      $('#kapak-yazi').textContent = `BÖLÜM ${b.no}`;
-      $('#onceki').disabled = b.no === yayinda[0].no;
-      $('#sonraki').disabled = b.no === yayinda[yayinda.length - 1].no;
-      const o = $('#oynatici'); o.querySelector('iframe')?.remove(); $('#kapak').hidden = false;
-      if (oynat) {
-        $('#kapak').hidden = true;
-        o.append(el('iframe', { src: drivePlayer(b.drive), title: `ANAHTAR ${ad(b)}`, allow: 'autoplay; fullscreen', allowfullscreen: '' }));
+    const key='ems-anahtar-v1';
+    let state={};
+    try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+    if(!Array.isArray(state.fav))state.fav=[];
+    if(!Array.isArray(state.history))state.history=[];
+    const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{bildir('Bu tarayıcıda kayıt yapılamadı.')}};
+    const cover=b=>'/img/karakter/'+(b.kapak||'kaan')+'-boy.webp';
+    const outside=b=>'https://drive.google.com/file/d/'+encodeURIComponent(b.drive)+'/view';
+    const titles=b=>'Bölüm '+b.no+(b.ad?' · '+b.ad:'');
+    const details=b=>'/anahtar/'+b.no+'/';
+    const link=(b)=>el('a',{class:'btn kucuk',href:details(b),text:titles(b)});
+    const find=n=>yayinda.find(b=>b.no===n);
+    function library(){
+      const star=state.fav.includes(simdiki);
+      $('#fav').setAttribute('aria-pressed',String(star));
+      $('#fav').textContent=star?'★ Favorilerden çıkar':'☆ Favorilere ekle';
+      const last=find(state.history[0]);
+      $('#resume').hidden=!last;
+      if(last){
+        $('#resume').textContent='Devam et · '+titles(last);
+        $('#resume').onclick=()=>{sec(last.no,true);$('#izle').scrollIntoView()};
       }
-      if (location.hash !== `#bolum/${b.no}` && oynat) history.replaceState(null, '', `#bolum/${b.no}`);
+      for(const name of ['history','fav']){
+        const entries=state[name].map(find).filter(Boolean);
+        $('#my-'+name).replaceChildren(...(entries.length?entries.map(link):['Henüz bölüm yok.']));
+      }
     }
-    $('#oynat-dugme').addEventListener('click', () => sec(simdiki, true));
-    $('#onceki').addEventListener('click', () => sec(simdiki - 1, true));
-    $('#sonraki').addEventListener('click', () => sec(simdiki + 1, true));
-    $('#paylas-bolum').addEventListener('click', () => paylas(`ANAHTAR · Bölüm ${simdiki}`, `#bolum/${simdiki}`));
-    document.querySelectorAll('[data-bolum]').forEach(a => a.addEventListener('click', () => sec(+a.dataset.bolum, false)));
-    sec(1, false);
-
+    $('#fav').onclick=()=>{
+      state.fav=state.fav.includes(simdiki)?state.fav.filter(n=>n!==simdiki):[simdiki,...state.fav];save();library();
+    };
+    $('#forget').onclick=()=>{
+      state={fav:[],history:[]};
+      try{localStorage.removeItem(key)}catch{}
+      $('#auto').checked=false;sec(simdiki,false);bildir('İzleme verilerin bu cihazdan silindi.');
+    };
+    $('#auto').checked=!!state.auto;
+    $('#auto').onchange=e=>{state.auto=e.target.checked;save()};
+    function remember(n){
+      state.history=[n,...state.history.filter(x=>x!==n)].slice(0,20);save();library();
+    }
+    function sec(no,oynat){
+      const b=find(no)||yayinda[0];
+      const index=yayinda.indexOf(b);
+      simdiki=b.no;
+      const o=$('#oynatici');
+      o.querySelectorAll('iframe,video').forEach(media=>{media.remove()});
+      liste.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',String(+x.dataset.no===b.no)));
+      $('#simdi-baslik').textContent=ad(b);
+      $('#simdi-ozet').textContent=b.ozet;
+      $('#kapak-yazi').textContent='BÖLÜM '+b.no;
+      $('#kapak img').src=cover(b);
+      $('#onceki').disabled=index===0;$('#sonraki').disabled=index===yayinda.length-1;
+      $('#outside').href=outside(b);$('#outside').hidden=!b.drive;
+      $('#outside').onclick=()=>remember(b.no);
+      $('#detail').href=details(b);$('#kapak').hidden=oynat;
+      $('#autolabel').hidden=!b.video;
+      $('#player-info').textContent=b.video?'':'Oynatıcı açılmazsa bölümü Google Drive’da izleyebilirsin.';
+      library();
+      if(!oynat)return;
+      history.replaceState(null,'','#bolum/'+b.no);
+      if(b.video){
+        const v=el('video',{controls:'',playsinline:'',preload:'metadata',poster:cover(b),src:b.video});
+        for(const [lang,src] of Object.entries(b.altyazi||{})){
+          v.append(el('track',{kind:'subtitles',srclang:lang,label:lang==='tr'?'Türkçe':'English',src}));
+        }
+        o.append(v);
+        v.onloadedmetadata=()=>{const old=Number(state['time'+b.no]);if(old>0&&old<v.duration-2)v.currentTime=old};
+        v.onplay=()=>remember(b.no);
+        v.ontimeupdate=()=>{
+          if(v.isConnected && !v.ended && Math.abs(v.currentTime-(state['time'+b.no]||0))>=4){
+            state['time'+b.no]=Math.floor(v.currentTime);save();
+          }
+        };
+        v.onended=()=>{delete state['time'+b.no];save();if(state.auto&&yayinda[index+1])sec(yayinda[index+1].no,true)};
+        v.onerror=()=>{$('#player-info').textContent='Video yüklenemedi. Alternatif bağlantıyı kullanabilirsin.'};
+        v.play().catch(()=>{});
+      }else{
+        remember(b.no);
+        o.append(el('iframe',{src:drivePlayer(b.drive),title:'ANAHTAR '+ad(b),allow:'autoplay; fullscreen',allowfullscreen:'',referrerpolicy:'strict-origin-when-cross-origin'}));
+      }
+    }
+    $('#oynat-dugme').onclick=()=>sec(simdiki,true);
+    $('#onceki').onclick=()=>sec(yayinda[yayinda.indexOf(find(simdiki))-1]?.no||simdiki,true);
+    $('#sonraki').onclick=()=>sec(yayinda[yayinda.indexOf(find(simdiki))+1]?.no||simdiki,true);
+    $('#paylas-bolum').onclick=()=>paylas('ANAHTAR · '+titles(find(simdiki)),details(find(simdiki)));
+    document.querySelectorAll('[data-bolum]').forEach(a=>a.addEventListener('click',()=>sec(+a.dataset.bolum,false)));
+    sec(1,false);
+    const future=bolumler.find(b=>b.yakinda);
+    if(future?.tarih && Number.isFinite(Date.parse(future.tarih))){
+      const tick=()=>{
+        const left=Date.parse(future.tarih)-Date.now();
+        $('#countdown').textContent=left<=0?'Yeni bölüm için duyuruları takip et.':titles(future)+' · '+Math.floor(left/86400000)+' gün '+Math.floor(left/3600000%24)+' saat '+Math.floor(left/60000%60)+' dakika';
+      };
+      tick();setInterval(tick,60000);
+    }
+    if(window.IntersectionObserver)new IntersectionObserver(([e])=>$('#toz').classList.toggle('paused',!e.isIntersecting)).observe($('.sahne'));
+    $('#vote').onclick=()=>{
+      const x=$('#choice').value;
+      $('#fikir').value=('ANAHTAR için seçimim: '+x+'. '+$('#fikir').value).slice(0,400);
+      $('#fikir').focus();
+    };
+    $('#scene').onchange=e=>{
+      $('#outcome').textContent=e.target.value==='1'?'Kaan kaseti geri sarar. Sessiz sandığı aralıkta bir vapur düdüğü duyulur.':'Defne haritayı ışığa tutar. İki sokağın arasında üçüncü bir yol belirir.';
+    };
+    $('#scene').dispatchEvent(new Event('change'));
+    $('#talk').onclick=async()=>{
+      const question=$('#question').value.trim();if(!question)return;
+      const who=$('#who').value; const out=$('#line');
+      const lines=who==='kaan'?['Kulaklığım sustuğunda mahalleyi ilk kez duydum.','Anahtarı ben buldum ama bu sır ikimizin.','Saati onarabilirim. Keşke zamanı da geri alabilsem.']:['Kaan bir şeyi tamir ederken bambaşka biri oluyor.','Boynumdaki anahtar mı? Önce sen kendininkini anlat.','Saatin yüzüne değil, arkasındaki çarklara bak.'];
+      let id=/saat|zaman|time|clock/i.test(question)?2:/anahtar|key/i.test(question)?1:0;
+      let session;
+      if(window.LanguageModel&&/^[a-zA-Z ?.!]+$/.test(question)){
+        try{
+          if(await LanguageModel.availability()==='available'){
+            session=await LanguageModel.create();
+            const pick=await session.prompt('Return only one digit for the topic: 0 friendship or other, 1 key, 2 clock or time. Input: '+question);
+            if(/^[012]$/.test(pick.trim()))id=+pick.trim();
+          }
+        }catch{}finally{session?.destroy()}
+      }
+      out.textContent=(who==='kaan'?'Kaan':'Defne')+' — '+lines[id];
+    };
     // Karakterler
     const izgara = $('#kar-izgara');
     karakterler.forEach((k, i) => {
@@ -114,6 +215,7 @@
       $('#kp-ad').textContent = `${k.ad}`;
       $('#kp-rol').textContent = `${k.yas} yaşında · ${k.rol}`;
       $('#kp-kisa').textContent = k.kisa;
+      $('#bio').href='/karakter/'+k.id+'/';
       const d = $('#kar-pencere'); if (!d.open) d.showModal();
       history.replaceState(null, '', `#karakter/${k.id}`);
     }
@@ -141,7 +243,7 @@
     });
 
     // Adres çubuğundan doğrudan açılış
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = location.hash.slice(1);
     if (h.startsWith('bolum/')) { sec(+h.split('/')[1], false); $('#izle').scrollIntoView(); }
     else if (h.startsWith('karakter/')) { const i = karakterler.findIndex(k => k.id === h.split('/')[1]); if (i >= 0) karakterAc(i); }
   }
