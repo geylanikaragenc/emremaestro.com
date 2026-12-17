@@ -15,12 +15,12 @@ def page(path,title,desc,image,body,schema):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; frame-src https://drive.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}{path}"><meta property="og:image" content="{url}{image}">
-<link rel="stylesheet" href="/css/site.css?v=2"><link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/site.css?v=3"><link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{obj}</script></head>
 <body><main class="em-page"><nav><a href="/">← Emre Maestro Studio</a> · <a href="/#izle">Tüm bölümler</a> · <a href="/#karakterler">Karakterler</a></nav>
 {body}
 <nav><a href="/#evren">Hikâye rotası</a> · <a href="/feed.xml">RSS</a> · <a href="/#sen-yaz">Sen yaz</a></nav>
-</main><script src="/js/episode.js?v=1"></script></body></html>''')
+</main><script src="/js/episode.js?v=2"></script></body></html>''')
 for b in episodes:
  if b.get('yakinda'):continue
  n=b['no'];title='ANAHTAR · Bölüm '+str(n)+(' · '+b['ad'] if b.get('ad') else '')
@@ -41,7 +41,7 @@ for c in cast:
  links=''.join(f'<a class="btn kucuk" href="/karakter/{a["id"]}/">{html.escape(a["ad"])} · {html.escape(a["rol"])}</a>' for a in cast if a['id'] in relations.get(key,[]))
  page(f'/karakter/{key}/',c['ad']+' · ANAHTAR',c['kisa'],image,f'''<p class="ust-yazi">ANAHTAR · {c['yas']} yaşında</p><h1>{name}</h1><h2>{html.escape(c['rol'])}</h2><p>{html.escape(c['kisa'])}</p>
  <img class="em-still" src="{image}" width="1376" height="768" alt="{name} karakter çizimleri ve ifadeleri">
- <nav><a href="{image}" download>Çizimi indir ↓</a><a href="/img/karakter/{key}-boy.webp" download>Boy görselini indir ↓</a></nav>
+ <nav><a href="{image}" download>Çizimi indir ↓</a><a href="/img/karakter/{key}-boy.webp" download>Boy görselini indir ↓</a><button class="btn kucuk" id="wall" data-person="{key}">Telefon duvar kâğıdı ↓</button></nav>
  <h2>Hikâyedeki bağlantılar</h2><nav>{links}</nav>''',{'@type':'Person','name':c['ad'],'description':c['kisa'],'image':url+image})
 P('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url}{p}</loc></url>\n' for p in maps)+'</urlset>\n')
 P('feed.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>ANAHTAR · Emre Maestro Studio</title><link>https://emremaestro.com/</link><description>Yeni bölümler</description>'+''.join(feed)+'</channel></rss>\n')
